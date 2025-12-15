@@ -1,0 +1,32 @@
+<% @page_title = "Video Call" %>
+
+<div class="panel center">
+  <h1 class="txt-x-large">Video Call for <%= @room.name %></h1>
+  <p class="txt-small color-text-subtle">Joining Jitsi room: <strong><%= @video_call_room_name %></strong></p>
+
+  <div id="meet"></div>
+
+  <div class="margin-block-start">
+    <button id="leave-meeting" class="btn">Leave Meeting</button>
+  </div>
+
+<script src="https://meet.jit.si/external_api.js"></script>
+<script>
+  const domain = 'meet.jit.si';
+  const options = {
+    roomName: '<%= @video_call_room_name %>',
+    width: '100%',
+    height: 700,
+    parentNode: document.querySelector('#meet'),
+    userInfo: {
+      displayName: '<%= Current.user.name %>'
+    }
+  };
+  const api = new JitsiMeetExternalAPI(domain, options);
+
+  document.getElementById('leave-meeting').addEventListener('click', () => {
+    api.dispose();
+    window.location.href = '<%= room_path(@room) %>';
+  });
+</script>
+</div>

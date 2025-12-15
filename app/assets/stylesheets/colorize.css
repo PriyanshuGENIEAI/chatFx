@@ -1,0 +1,7 @@
+.colorize--white {
+  filter: invert(0%);
+}
+
+.colorize--black {
+  filter: invert(100%);
+}

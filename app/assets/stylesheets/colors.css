@@ -1,0 +1,44 @@
+:root {
+  /* Named color values */
+  --lch-black: 95% 0 0; /* Text color - white */
+  --lch-white: 10% 0.01 250; /* BG color - dark blue/black */
+  --lch-gray: 15% 0.01 250; /* Slightly lighter BG */
+  --lch-gray-dark: 20% 0.01 250;
+  --lch-gray-darker: 30% 0.01 250;
+  --lch-blue: 72.25% 0.16 248; /* Accent blue */
+  --lch-blue-light: 28.11% 0.053 248; /* Lighter accent */
+  --lch-blue-dark: 42.25% 0.07 248; /* Darker accent */
+  --lch-orange: 70% 0.2 44;
+  --lch-red: 73.8% 0.184 29.18;
+  --lch-green: 75% 0.21 141.89;
+  --lch-always-black: 0% 0 0;
+
+  /* Abstractions */
+  --color-negative: oklch(var(--lch-red));
+  --color-positive: oklch(var(--lch-green));
+  --color-bg: oklch(var(--lch-white));
+  --color-message-bg: oklch(var(--lch-gray));
+  --color-text: oklch(var(--lch-black));
+  --color-text-reversed: oklch(var(--lch-white));
+  --color-link: oklch(var(--lch-blue));
+  --color-border: oklch(var(--lch-gray));
+  --color-border-dark: oklch(var(--lch-gray-dark));
+  --color-border-darker: oklch(var(--lch-gray-darker));
+  --color-selected: oklch(var(--lch-blue-light));
+  --color-selected-dark: oklch(var(--lch-blue-dark));
+  --color-alert: oklch(var(--lch-orange));
+
+  /* Dark mode is now the default, so this is redundant but kept for structure */
+  @media (prefers-color-scheme: dark) {
+    --lch-black: 95% 0 0;
+    --lch-white: 10% 0.01 250;
+    --lch-gray: 15% 0.01 250;
+    --lch-gray-dark: 20% 0.01 250;
+    --lch-gray-darker: 30% 0.01 250;
+    --lch-blue: 72.25% 0.16 248;
+    --lch-blue-light: 28.11% 0.053 248;
+    --lch-blue-dark: 42.25% 0.07 248;
+    --lch-red: 73.8% 0.184 29.18;
+    --lch-green: 75% 0.21 141.89;
+  }
+}
